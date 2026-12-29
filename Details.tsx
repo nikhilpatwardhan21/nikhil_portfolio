@@ -1,6 +1,9 @@
 import { useState } from "react";
 import {
   FileText,
+  Image,
+  Send,
+  Settings,
   Database,
   Check,
   RotateCcw,
@@ -97,7 +100,7 @@ export function ProjectGraphic({ clinic }: { clinic: boolean }) {
             <i />
           </div>
           <div>
-            With Bestoclinic <strong>&lt;2 min</strong>
+            With BestoClinic <strong>&lt;2 min</strong>
             <i />
           </div>
         </div>
@@ -114,6 +117,31 @@ export function ProjectGraphic({ clinic }: { clinic: boolean }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+export function PublishingDemo() {
+  const [stage, setStage] = useState(0);
+  const status = ["Media uploaded", "Processing complete", "Post published"];
+  return (
+    <div className="demo">
+      <div className="window">
+        <div className="bar"><Image /> Instagram publishing <span>DEMO</span></div>
+        <div className="flow">
+          {[Image, Settings, Send].map((Icon, i) => (
+            <div key={i} className={i < stage ? "done" : i === stage ? "waiting" : ""}>
+              <Icon />{["Upload", "Process", "Publish"][i]}
+            </div>
+          ))}
+        </div>
+        <div className="bar">
+          <div aria-live="polite">{status[stage]}</div>
+          <button onClick={() => setStage((stage + 1) % 3)}>
+            {["Process media", "Publish demo", "Reset"][stage]}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
