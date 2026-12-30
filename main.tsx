@@ -1,3 +1,4 @@
+import { NeuralNetwork } from "./NeuralNetwork";
 import { lazy, Suspense, useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import { motion, MotionConfig } from "framer-motion";
@@ -190,7 +191,7 @@ function App() {
                 </button>
               </div>
             </div>
-            <div className="landscape" aria-hidden="true"></div>
+            <NeuralNetwork light={light} />
           </section>
           <Stack />
           <section id="about">
